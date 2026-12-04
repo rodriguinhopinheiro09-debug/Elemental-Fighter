@@ -30,6 +30,18 @@ jobs:
           cp index.html www/index.html
           echo '{"appId":"com.elementalfighters.app","appName":"Elemental Fighters","webDir":"www"}' > capacitor.config.json
       - run: npx cap add android
+      - name: Icone do app
+        run: |
+          R=android/app/src/main/res
+          command -v magick >/dev/null && M=magick || M=convert
+          rm -rf $R/mipmap-anydpi-v26
+          for s in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            d=${s%%:*}; p=${s##*:}
+            for n in ic_launcher ic_launcher_round; do
+              $M icon.png -resize ${p}x${p} $R/mipmap-$d/$n.png
+            done
+            rm -f $R/mipmap-$d/ic_launcher_foreground.png
+          done
       - name: Modo horizontal
         run: sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
       - run: npx cap sync android
