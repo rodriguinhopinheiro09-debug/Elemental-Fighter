@@ -1,0 +1,27 @@
+{
+  "name": "elemental-fighters",
+  "version": "1.0.0",
+  "description": "Elemental Fighters",
+  "author": "Rodrigo Morais",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win portable --x64"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.0",
+    "@capacitor/core": "^6.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.0",
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.elementalfighters.app",
+    "productName": "Elemental Fighters",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "index.html"],
+    "win": { "target": ["portable"], "icon": "icon.png" }
+  }
+}
